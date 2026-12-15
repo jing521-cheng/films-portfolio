@@ -1,0 +1,68 @@
+/* B — the portfolio's film-gallery look. Home and works can be mixed independently. */
+html:is([data-home-layout=film-gallery],[data-works-layout=film-gallery]){--film-paper:#f0eadf;--film-surface:#f6f2e9;--film-ink:#1e2f45;--film-muted:#536374;--film-line:#c8bdae;--film-accent:#ad442e;--film-frame:#243347;--film-wrap:1320px}
+html[data-home-layout=film-gallery] #header{background:var(--film-paper);border-color:var(--film-line);backdrop-filter:none}
+html[data-home-layout=film-gallery] #header>.wrap,html[data-home-layout=film-gallery] #top>.wrap,html[data-works-layout=film-gallery] #works>.wrap{max-width:var(--film-wrap)}
+html[data-home-layout=film-gallery] #header .nav{display:flex;justify-content:space-between}
+html[data-home-layout=film-gallery] #header .nav-cta:has(#navCta[style*="display:none"]){display:none}
+html[data-home-layout=film-gallery] #header .nav-links a{color:var(--film-muted);padding-block:12px}
+html[data-home-layout=film-gallery] #top{min-height:100svh;padding:105px 0 57px;background:var(--film-paper);color:var(--film-ink);border-bottom:1px solid var(--film-line)}
+html[data-home-layout=film-gallery] #top .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(235px,1fr);gap:clamp(32px,6vw,96px)}
+html[data-home-layout=film-gallery] #top .hero-copy{max-width:680px}
+html[data-home-layout=film-gallery] #top .hero-eyebrow{margin:0 0 14px;color:#865647;letter-spacing:.19em}
+html[data-home-layout=film-gallery] #top h1{font-size:clamp(38px,5vw,70px);font-weight:600;line-height:1.15;letter-spacing:.01em;border-block:1px solid var(--film-line);padding:clamp(16px,2.4vw,33px) 0;text-wrap:initial;overflow-wrap:anywhere}
+html[data-home-layout=film-gallery] #top .hero-layout-subtitle,html[data-home-layout=film-gallery] #top .hero-specialties,html[data-home-layout=film-gallery] #top .hero-colophon,html[data-home-layout=film-gallery] #top .hero-character-label,html[data-home-layout=film-gallery] #top .hero-monogram{display:none}
+html[data-home-layout=film-gallery] #top p.lead{margin:17px 0 22px;font-size:15px;color:var(--film-muted)}
+html[data-home-layout=film-gallery] #top .hero-actions{gap:9px}
+html[data-home-layout=film-gallery] #top .hero-actions .btn{min-height:46px;padding:12px 20px;border-radius:4px;border-color:var(--film-line);box-shadow:none;letter-spacing:0}
+html[data-home-layout=film-gallery] #top .hero-actions .btn-primary{background:var(--film-accent);border-color:var(--film-accent);color:#fff}
+html[data-home-layout=film-gallery] #top .hero-actions .btn-primary:hover{background:#963924;border-color:#963924;translate:0 -2px}
+html[data-home-layout=film-gallery] #top .hero-actions .btn:not(.btn-primary):hover{border-color:var(--film-ink);color:var(--film-ink);translate:0 -2px}
+html[data-home-layout=film-gallery] #top .hero-actions .btn:active{translate:0 1px}
+html[data-home-layout=film-gallery] #top .hero-visual{--film-portrait-width:clamp(205px,26vw,320px);height:calc(var(--film-portrait-width)*1.18);min-height:0;width:100%;max-width:none}
+html[data-home-layout=film-gallery] #top .hero-ring{width:var(--film-portrait-width);height:100%;border:1px solid var(--film-line);border-radius:2px;background:#f8f2e8;box-shadow:none;z-index:0}
+html[data-home-layout=film-gallery] #top .hero-ring::after{display:none}
+html[data-home-layout=film-gallery] #top #mascotHero{width:calc(var(--film-portrait-width)*.84);height:calc(var(--film-portrait-width)*1.02);filter:none}
+html[data-home-layout=film-gallery] body:has(#loader.hide) #top .hero-copy{animation:film-gallery-entry .42s ease-out both}
+@keyframes film-gallery-entry{from{opacity:.65;translate:0 7px}to{opacity:1;translate:0 0}}
+html[data-works-layout=film-gallery] #works{background:var(--film-surface);padding:clamp(55px,7vw,100px) 0 clamp(70px,8vw,110px);scroll-margin-top:70px}
+html[data-works-layout=film-gallery] #works .sec-head{margin-bottom:22px}
+html[data-works-layout=film-gallery] #works .sec-title{font-family:var(--serif);font-size:clamp(32px,3.6vw,52px);color:var(--film-ink)}
+html[data-works-layout=film-gallery] #works .sec-sub{color:var(--film-muted);font-size:14px}
+html[data-works-layout=film-gallery] #works .filters{gap:7px;margin:0 0 12px}
+html[data-works-layout=film-gallery] #works .filter{border-radius:4px;min-height:44px;padding:8px clamp(9px,2vw,19px);border-color:var(--film-line);color:var(--film-muted)}
+html[data-works-layout=film-gallery] #works .filter.active{background:var(--film-ink);border-color:var(--film-ink);color:#fff}
+html[data-works-layout=film-gallery] #works .work-count{color:var(--film-muted);border-color:var(--film-line);margin-bottom:24px;padding-bottom:14px}
+html[data-works-layout=film-gallery] #workGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:34px clamp(16px,2.2vw,32px)}
+html[data-works-layout=film-gallery] #workGrid .work-card{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;transition:translate .22s ease}
+html[data-works-layout=film-gallery] #workGrid .work-thumb,html[data-works-layout=film-gallery] #workGrid .work-card[data-orientation=portrait] .work-thumb{aspect-ratio:16/10;border:clamp(5px,.65vw,9px) solid var(--film-frame);border-radius:3px;background:var(--film-frame)}
+html[data-works-layout=film-gallery] #workGrid .work-card[data-orientation=portrait] .work-thumb img{object-fit:contain}
+html[data-works-layout=film-gallery] #workGrid .work-card .work-thumb img{filter:none}
+html[data-works-layout=film-gallery] #workGrid .work-play{background:#152234bb;border-color:#ffffffe0;border-radius:4px;backdrop-filter:none;width:44px;height:44px}
+html[data-works-layout=film-gallery] #workGrid .work-body{padding:13px 0 0}
+html[data-works-layout=film-gallery] #workGrid .work-meta{align-items:baseline;flex-wrap:wrap;row-gap:4px}
+html[data-works-layout=film-gallery] #workGrid .work-meta h3{color:var(--film-ink);font-family:var(--serif);font-size:clamp(20px,2vw,27px)}
+html[data-works-layout=film-gallery] #workGrid .work-meta .cat,html[data-works-layout=film-gallery] #workGrid .work-desc,html[data-works-layout=film-gallery] #workGrid .work-no{color:var(--film-muted)}
+html[data-works-layout=film-gallery] #workGrid .work-meta .cat{padding-top:0;font-size:11px}
+html[data-works-layout=film-gallery] #workGrid .work-desc:empty{display:none}
+html[data-works-layout=film-gallery] #workGrid .work-no{border-color:var(--film-line);padding-top:10px;margin-top:10px}
+html[data-works-layout=film-gallery] #workGrid .work-watch{color:#93432f}
+html[data-works-layout=film-gallery] #workGrid .work-thumb::after{display:none}
+html[data-home-layout=film-gallery] :is(#header a,#top a,#mascotHero):focus-visible,html[data-works-layout=film-gallery] #works :is(.filter,.work-card):focus-visible{outline:2px solid var(--film-accent);outline-offset:4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  html[data-works-layout=film-gallery] #workGrid .work-card:hover{translate:0 -2px}
+  html[data-works-layout=film-gallery] #workGrid .work-card:hover .work-thumb img{transform:scale(1.025);filter:none}
+  html[data-works-layout=film-gallery] #workGrid .work-card[data-orientation=portrait]:hover .work-thumb img{transform:none}
+}
+@media (max-width:700px){
+  html[data-home-layout=film-gallery] #top{min-height:100svh;padding:98px 0 46px}
+  html[data-home-layout=film-gallery] #top .hero-grid{grid-template-columns:minmax(0,1fr);gap:clamp(24px,6svh,46px)}
+  html[data-home-layout=film-gallery] #top h1{font-size:clamp(31px,9.8vw,47px)}
+  html[data-home-layout=film-gallery] #top .hero-eyebrow{margin-bottom:11px}
+  html[data-home-layout=film-gallery] #top p.lead{font-size:14px;margin:12px 0 16px}
+  html[data-home-layout=film-gallery] #top .hero-visual{--film-portrait-width:clamp(154px,45vw,208px)}
+  html[data-works-layout=film-gallery] #works{padding:52px 0 66px;scroll-margin-top:57px}
+  html[data-works-layout=film-gallery] #works .sec-sub{font-size:13px}
+  html[data-works-layout=film-gallery] #workGrid{grid-template-columns:minmax(0,1fr);row-gap:24px}
+}
+@media (max-width:700px) and (max-height:580px){html[data-home-layout=film-gallery] #top .hero-visual{--film-portrait-width:148px}}
+@media (prefers-reduced-motion:reduce){html[data-home-layout=film-gallery] #top .hero-actions .btn{translate:none}html[data-works-layout=film-gallery] #workGrid .work-card:hover .work-thumb img{transform:none}}

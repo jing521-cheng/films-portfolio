@@ -1,0 +1,11 @@
+/* Smaller, rounded proportions and a quiet presence around the work. */
+#spirit{width:144px;height:168px}
+#spirit .mascot-canvas{filter:none}
+#spirit .spirit-bubble{font-size:11px;max-width:190px;bottom:96%;right:8px;line-height:1.8;padding:9px 13px;border-radius:15px 15px 5px 15px;box-shadow:0 6px 22px #24374a0d}
+#mascotHero{width:min(100%,350px);height:410px;filter:none}
+.hero-visual{min-height:410px;display:flex;justify-content:center;align-items:center}
+@media(max-width:899px){#mascotHero{width:300px;height:360px}.hero-visual{min-height:360px}}
+@media(max-width:600px){#spirit{width:108px;height:126px}#mascotHero{width:270px;height:310px}.hero-visual{min-height:310px}}
+@media(prefers-reduced-motion:reduce){#spirit .mascot-canvas,#mascotHero{filter:none}}
+
+#spirit .spirit-body,#mascotHero{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#mascotHero{cursor:pointer;touch-action:manipulation}#mascotHero:focus-visible{outline:1px solid #c7563b66;outline-offset:6px;border-radius:25px}.hero-mood{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:12px;color:#a86750;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.hero-mood.show{opacity:1}@media(max-width:600px){.hero-mood{font-size:11px;bottom:0}}

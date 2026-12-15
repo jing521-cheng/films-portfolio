@@ -1,0 +1,66 @@
+/* Four centered contact layouts; button color matches the original portfolio. */
+.portfolio-contact{--contact-ink:#25384b;--contact-muted:#7d8e9b;--contact-rule:#25384b1a;--contact-accent:#c7563b;box-sizing:border-box;padding:86px 0 82px;color:var(--contact-ink);background:#f1ece2;background-image:radial-gradient(ellipse at 70% 10%,#fff8,transparent 65%);text-align:center}
+.portfolio-contact *{box-sizing:border-box}
+.portfolio-contact .contact-inner{width:100%;max-width:650px;margin:0 auto;padding:0 30px}
+.portfolio-contact .contact-heading{margin:0 0 30px;text-align:center}
+.portfolio-contact .contact-eyebrow{font:9px/1.5 var(--grotesk,'Segoe UI',sans-serif);letter-spacing:.26em;color:var(--contact-accent)}
+.portfolio-contact .contact-heading h2{font-family:var(--serif,'SimSun',serif);font-size:clamp(30px,4vw,42px);font-weight:500;line-height:1.5;letter-spacing:.09em;margin:13px 0 0;padding-left:.09em;color:inherit}
+.portfolio-contact .contact-panel{position:relative;padding:15px 40px 17px;border:1px solid #fffdf7;border-radius:15px;background:#fffaf3cc;box-shadow:0 14px 45px #7861460b,0 1px 0 #fff9 inset}
+.portfolio-contact .contact-item{position:relative;min-width:0;padding:25px 0 26px;text-align:center;border:0}
+.portfolio-contact .contact-item+.contact-item{border-top:1px solid var(--contact-rule)}
+.portfolio-contact .contact-label{display:block;margin:0 0 11px;font:11px/1.5 var(--sans,'Microsoft YaHei',sans-serif);letter-spacing:.12em;color:#9a7e68}
+.portfolio-contact .contact-english{display:none;font-size:8px;letter-spacing:.16em;margin-left:9px;color:var(--contact-muted)}
+.portfolio-contact .contact-value{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:0;border:0;background:none;font:500 27px/1.5 var(--grotesk,'Segoe UI',sans-serif);letter-spacing:.015em;color:inherit;text-align:center;text-decoration:none;overflow-wrap:anywhere;user-select:text;transition:color .2s}
+.portfolio-contact [data-contact-value=mail]{font-size:24px}
+.portfolio-contact a.contact-value:hover,.portfolio-contact button.contact-value:hover{color:var(--contact-accent)}
+.portfolio-contact .contact-value.is-empty{font-size:22px;color:var(--contact-muted);cursor:default}
+.portfolio-contact .contact-actions{display:flex;justify-content:center;margin:16px 0 0;gap:0}
+.portfolio-contact .contact-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:158px;margin:0;padding:12px 23px;border:1px solid #c7563b;border-radius:100px;background:#c7563b;color:white;font:500 12px/1.5 var(--sans,'Microsoft YaHei',sans-serif);letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 1px 0 #ffffff30 inset,0 5px 14px #a64b3020;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.portfolio-contact .contact-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.portfolio-contact .contact-jump{font-size:14px;opacity:.7;margin-left:3px}
+.portfolio-contact .contact-action:hover{background:#b94c34;border-color:#b94c34;color:#fff;box-shadow:0 7px 18px #a64b302c;transform:translateY(-1px)}
+.portfolio-contact .contact-action:active{background:#ad452e;transform:translateY(0)}
+.portfolio-contact .contact-action:focus-visible,.portfolio-contact .contact-value:focus-visible{outline:2px solid #c7563b;outline-offset:5px}
+.portfolio-contact .contact-action:disabled,.portfolio-contact .contact-action[aria-disabled=true]{opacity:.38;box-shadow:none;cursor:default;pointer-events:none;transform:none}
+.portfolio-contact [hidden]{display:none!important}
+.portfolio-contact .contact-ordinal{display:none}
+.portfolio-contact[data-contact-theme=card] .contact-panel:before,.portfolio-contact[data-contact-theme=card] .contact-panel:after{content:'';position:absolute;left:50%;width:5px;height:5px;border:1px solid #bfae9566;transform:translateX(-50%) rotate(45deg);background:#faf6ed}
+.portfolio-contact[data-contact-theme=card] .contact-panel:before{top:14px}.portfolio-contact[data-contact-theme=card] .contact-panel:after{bottom:14px}
+.portfolio-contact[data-contact-theme=minimal]{background:#f7f4ec;background-image:radial-gradient(ellipse at 20% 0,#fff9,transparent 70%)}
+.portfolio-contact[data-contact-theme=minimal] .contact-panel{padding:0 35px;border:0;border-radius:0;box-shadow:none;background:transparent}
+.portfolio-contact[data-contact-theme=minimal] .contact-heading:after{content:'';display:block;width:38px;height:1px;background:#c7563b80;margin:22px auto 0}
+.portfolio-contact[data-contact-theme=minimal] .contact-item{padding:27px 0 30px;border:0}
+.portfolio-contact[data-contact-theme=minimal] .contact-item+.contact-item:before{content:'';position:absolute;top:0;left:50%;width:82px;height:1px;background:var(--contact-rule);transform:translateX(-50%)}
+.portfolio-contact[data-contact-theme=minimal] .contact-label{color:var(--contact-muted)}
+.portfolio-contact[data-contact-theme=minimal] .contact-english{display:inline}
+.portfolio-contact[data-contact-theme=frame]{background:#f2eee4}
+.portfolio-contact[data-contact-theme=frame] .contact-panel{padding:24px 38px;border:1px solid #b7a68b70;border-radius:0;box-shadow:none;background:#fffaf338;outline:1px solid #b7a68b32;outline-offset:7px}
+.portfolio-contact[data-contact-theme=frame] .contact-ordinal{display:grid;place-items:center;width:28px;height:28px;border:1px solid #ad96715e;border-radius:50%;margin:0 auto 12px;font:10px Georgia,serif;color:#9c7656}
+.portfolio-contact[data-contact-theme=frame] .contact-item{padding:21px 0 27px}
+.portfolio-contact[data-contact-theme=frame] .contact-label{color:#8d775e}
+.portfolio-contact[data-contact-theme=frame] .contact-value{font-family:var(--serif,'SimSun',serif)}
+.portfolio-contact[data-contact-theme=frame] [data-contact-value=mail]{font-family:var(--grotesk,'Segoe UI',sans-serif)}
+.portfolio-contact[data-contact-theme=cinema]{--contact-ink:#e8e4d9;--contact-muted:#8fa1ad;--contact-rule:#d4d3c925;background:#1d2c3b;background-image:radial-gradient(ellipse at 50% 5%,#334b614a,transparent 75%)}
+.portfolio-contact[data-contact-theme=cinema] .contact-panel{padding:0 28px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.portfolio-contact[data-contact-theme=cinema] .contact-item{padding:27px 0;border-top:1px solid var(--contact-rule)}
+.portfolio-contact[data-contact-theme=cinema] .contact-item:last-child{border-bottom:1px solid var(--contact-rule)}
+.portfolio-contact[data-contact-theme=cinema] .contact-label{color:#b89a80;font-size:10px;letter-spacing:.18em}
+.portfolio-contact[data-contact-theme=cinema] .contact-english{display:inline;color:#9da6a8}
+.portfolio-contact[data-contact-theme=cinema] .contact-eyebrow{color:#c49370}
+.portfolio-contact[data-contact-theme=cinema] .contact-value{font-weight:400;letter-spacing:.025em}
+.portfolio-contact.is-preview{padding:28px 0 32px;border-radius:0;pointer-events:auto}
+.portfolio-contact.is-preview .contact-inner{padding:0 24px}
+.portfolio-contact.is-preview .contact-heading{margin-bottom:22px}
+.portfolio-contact.is-preview .contact-heading h2{font-size:28px;line-height:1.4}
+.portfolio-contact.is-preview .contact-panel{padding-left:22px;padding-right:22px}
+.portfolio-contact.is-preview .contact-item{padding-top:18px;padding-bottom:19px}
+.portfolio-contact.is-preview .contact-label{font-size:10px;margin-bottom:8px}
+.portfolio-contact.is-preview .contact-value{font-size:21px}
+.portfolio-contact.is-preview [data-contact-value=mail]{font-size:17px}
+.portfolio-contact.is-preview .contact-action{min-height:36px;min-width:132px;font-size:10px;padding:9px 17px}
+.portfolio-contact.is-preview .contact-action svg{width:12px;height:12px}
+.portfolio-contact.is-preview .contact-actions{margin-top:12px}
+.portfolio-contact.is-preview .contact-ordinal{width:24px;height:24px;font-size:9px;margin-bottom:9px}
+@media(max-width:700px){.portfolio-contact{padding:65px 0 68px}.portfolio-contact .contact-inner{padding:0 25px}.portfolio-contact .contact-panel{padding:15px 24px 17px}.portfolio-contact .contact-heading h2{font-size:31px}.portfolio-contact .contact-value{font-size:24px}.portfolio-contact [data-contact-value=mail]{font-size:20px}.portfolio-contact .contact-item{padding:24px 0}.portfolio-contact .contact-action{min-height:43px;min-width:151px;padding:11px 21px}.portfolio-contact[data-contact-theme=minimal] .contact-panel{padding-inline:15px}.portfolio-contact[data-contact-theme=frame] .contact-panel{padding-inline:24px}.portfolio-contact[data-contact-theme=cinema] .contact-panel{padding-inline:15px}}
+
+.portfolio-contact .contact-label{overflow-wrap:anywhere;white-space:normal}.portfolio-contact .contact-action{white-space:normal;max-width:100%;overflow-wrap:anywhere}.portfolio-contact .contact-empty{font:12px/1.9 var(--sans,"Microsoft YaHei",sans-serif);color:var(--contact-muted);padding:24px 0;margin:0}

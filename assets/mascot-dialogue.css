@@ -1,0 +1,5 @@
+.chengzi-dialogue{position:fixed;z-index:220;width:230px;max-width:calc(100vw - 24px);padding:12px 15px;color:#34495b;background:#fffdf7f5;border:1px solid #24374a20;border-radius:14px;box-shadow:0 8px 28px #24374a0e;font:12px/1.8 var(--sans,"Microsoft YaHei",sans-serif);pointer-events:none;overflow-wrap:anywhere}
+.chengzi-dialogue[hidden]{display:none!important}
+.chengzi-dialogue:after{content:"";position:absolute;left:calc(var(--chengzi-arrow,50%) - 5px);width:9px;height:9px;background:#fffdf7;border:solid #24374a20;transform:rotate(45deg)}
+.chengzi-dialogue[data-placement=above]:after{bottom:-6px;border-width:0 1px 1px 0}
+.chengzi-dialogue[data-placement=below]:after{top:-6px;border-width:1px 0 0 1px}

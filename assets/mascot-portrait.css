@@ -1,0 +1,54 @@
+/* Keep fixed motion on the compositor and the viewfinder inside the original portrait. */
+body #spirit{left:0;top:0;right:auto;bottom:auto;will-change:transform;transition:none}
+body #spirit .spirit-body:focus-visible{outline:2px solid #b45238;outline-offset:2px;border-radius:20%}
+#spirit[data-state="approach"],#spirit[data-state="return"],#spirit[data-state="peek"]{pointer-events:none}
+html[data-home-layout=film-gallery] #top .hero-ring{
+  background:radial-gradient(ellipse at 53% 42%,#fffdf6 20%,#f8efe0 70%,#f2e6d4);
+  box-shadow:0 10px 22px -18px #69462852;
+}
+html[data-home-layout=film-gallery] #top .hero-ring:before{
+  content:"";display:block;position:absolute;inset:12px;border:0;border-radius:0;
+  --mark:linear-gradient(#ac7258,#ac7258);
+  background:var(--mark) top left,var(--mark) top right,var(--mark) bottom left,var(--mark) bottom right,
+    var(--mark) top left,var(--mark) top right,var(--mark) bottom left,var(--mark) bottom right;
+  background-size:14px 1px,14px 1px,14px 1px,14px 1px,1px 14px,1px 14px,1px 14px,1px 14px;
+  background-repeat:no-repeat;opacity:.68;transition:inset .36s ease,opacity .2s;
+}
+html[data-home-layout=film-gallery] #top .hero-visual:is(:hover,:focus-within) .hero-ring:before{inset:17px;opacity:1}
+html[data-home-layout=film-gallery] #top .hero-visual.framing .hero-ring:before{inset:22%;transition:inset .65s}
+html[data-home-layout=film-gallery] #top .hero-character-label{
+ display:flex;gap:7px;align-items:center;font:500 12px/1.25 var(--sans);letter-spacing:.1em;
+ top:6%;left:50%;transform:translateX(-50%);color:#87503c;pointer-events:none;z-index:1;
+}
+html[data-home-layout=film-gallery] #top .hero-character-label:before{content:"";width:6px;height:6px;background:#c45438;border-radius:50%}
+.chengzi-hint{display:none}
+html[data-home-layout=film-gallery] #top .chengzi-hint:not([hidden]){
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;
+  display:flex;align-items:center;gap:7px;min-height:41px;color:#82513e;background:none;border:0;
+  font:500 12px/1.5 var(--sans);letter-spacing:.06em;cursor:pointer;padding:4px 10px;
+}
+html[data-home-layout=film-gallery] #top .chengzi-hint:hover{color:#a0341c}
+.chengzi-print:not([hidden]){
+ display:flex;position:absolute;z-index:5;inset:0;flex-direction:column;align-items:center;
+ justify-content:center;gap:6px;animation:cz-print .42s cubic-bezier(.18,.86,.31,1.18);
+}
+.chengzi-print canvas{display:block;height:calc(100% - 43px);width:auto;box-shadow:0 6px 18px #43220a26;transform:rotate(-3deg)}
+.chengzi-print>div{display:flex;gap:6px;z-index:1}
+.chengzi-print button{color:#fff;background:#a7412c;cursor:pointer;border:1px solid #a7412c;border-radius:4px;padding:6px 12px;min-height:36px;font:500 12px/1.3 var(--sans)}
+.chengzi-print button[data-close]{background:#fffaf2;color:#793722;border-color:#b99077}
+.hero-visual.printed :is(#mascotHero,.hero-character-label){visibility:hidden}
+@keyframes cz-print{from{opacity:.1;transform:translateY(-9px) scale(.89) rotate(3deg)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+ html[data-home-layout=film-gallery] #top .hero-character-label{font-size:10px;top:5%}
+ html[data-home-layout=film-gallery] #top .hero-visual{margin-bottom:22px}
+ html[data-home-layout=film-gallery] #top .hero-ring:before{inset:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chengzi-print:not([hidden]){animation:none}
+ html[data-home-layout=film-gallery] #top .hero-visual .hero-ring:before{transition:none!important}
+}
+
+body:has(#spirit[data-near-rest]) #mascotRest{left:auto;right:16px}
+#mascotHero:focus:not(:focus-visible){outline:none}
+html[data-home-layout=film-gallery] #top #mascotHero:focus-visible{outline-offset:0;outline-width:1px}
+

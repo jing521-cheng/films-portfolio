@@ -1,0 +1,33 @@
+/* Saved preferences, a static first pose, and the curated work collection. */
+#mascotHero,#spirit .mascot-canvas{background-image:url('mascot-neutral.webp');background-repeat:no-repeat;background-position:center bottom;background-size:contain}
+html[data-home-layout=classic] #top{min-height:100svh}
+#mascotHero[data-poster-ready=true],#spirit .mascot-canvas[data-poster-ready=true],#mascotHero[data-renderer],#spirit .mascot-canvas[data-renderer]{background-image:none}
+html[data-mascot-home=off] .hero-visual{display:none!important}
+html[data-mascot-home=off] #top .hero-grid{grid-template-columns:minmax(0,1fr)!important}
+html[data-mascot-home=off] #top .hero-copy{max-width:850px}
+html[data-mascot-zodiac=off] #petLane{display:none!important}
+body[data-mascot-obscured=true] #spirit:not(.dragging){visibility:hidden!important;pointer-events:none!important}
+#spirit{width:calc(144px * var(--mascot-size-factor,1));height:calc(168px * var(--mascot-size-factor,1))}
+#mascotRest{position:fixed;left:18px;bottom:16px;z-index:180;background:#faf8f2eb;color:#687f8e;border:1px solid #24374a24;border-radius:24px;padding:8px 13px;font:11px/1.6 var(--sans);box-shadow:0 4px 16px #24374a08;backdrop-filter:blur(8px)}
+#mascotRest[hidden]{display:none!important}
+#mascotRest:focus-visible{outline:2px solid #c7563b;outline-offset:3px}
+.works .work-thumb img{object-position:var(--poster-x,50%) var(--poster-y,50%)}
+html[data-works-layout=curated] #workGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:26px;align-items:start}
+html[data-works-layout=curated] #workGrid .work-card{border-radius:0;border:0;background:transparent;box-shadow:none}
+html[data-works-layout=curated] #workGrid .work-thumb{height:330px;aspect-ratio:auto;max-height:none;border-radius:6px;background:#24374a}
+html[data-works-layout=curated] #workGrid .work-card[data-orientation=portrait] .work-thumb{height:330px;aspect-ratio:auto}
+html[data-works-layout=curated] #workGrid .work-card[data-orientation=portrait] .work-thumb img{object-fit:contain}
+html[data-works-layout=curated] #workGrid .work-body{padding:16px 0 0}
+html[data-works-layout=curated] #workGrid .work-meta h3{font-size:25px}
+html[data-works-layout=curated] #workGrid .work-desc:empty{display:none}
+html[data-works-layout=curated] #workGrid .work-card[data-featured=false]{grid-column:1/-1;display:none;grid-template-columns:128px minmax(0,1fr);gap:23px;border-top:1px solid #24374a1c;padding:18px 0}
+html[data-works-layout=curated][data-works-expanded=true] #workGrid .work-card[data-featured=false]{display:grid}
+html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-thumb{height:80px;aspect-ratio:auto}
+html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-body{padding:0;align-self:center}
+html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-meta h3{font-size:21px}
+html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-no{margin-top:9px;padding-top:8px}
+html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-play{width:33px;height:33px}
+#workIndexToggle{display:block;margin:30px auto 0;border:1px solid #24374a2b;border-radius:26px;padding:11px 25px;color:#6b7f8d;background:transparent;font:12px/1.7 var(--sans)}
+#workIndexToggle[hidden]{display:none}
+@media(max-width:700px){#spirit{width:calc(108px * var(--mascot-size-factor,1));height:calc(126px * var(--mascot-size-factor,1))}#mascotRest{left:12px;bottom:12px;font-size:11px}html[data-works-layout=curated] #workGrid{grid-template-columns:1fr;gap:24px}html[data-works-layout=curated] #workGrid .work-thumb,html[data-works-layout=curated] #workGrid .work-card[data-orientation=portrait] .work-thumb{height:255px}html[data-works-layout=curated] #workGrid .work-meta h3{font-size:23px}html[data-works-layout=curated] #workGrid .work-card[data-featured=false]{grid-template-columns:92px minmax(0,1fr);gap:15px}html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-thumb{height:65px}html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-meta{gap:4px}html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-meta h3{font-size:19px}html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-meta .cat{font-size:10px}html[data-works-layout=curated] #workGrid .work-card[data-featured=false] .work-no{padding-top:5px;margin-top:6px}}
+@media(pointer:coarse){#mascotRest,#workIndexToggle{min-height:44px}}
